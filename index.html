@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wason 카드 선택 게임</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="game-box">
+            <h1 class="title">🎴 Wason 카드 선택 게임</h1>
+            
+            <div class="instruction-box">
+                <p class="instruction-text">
+                    명제: "카드의 한 면에 알파벳 <span class="highlight">자음</span>이 적혀 있으면, 
+                    다른 쪽 면에는 <span class="highlight">짝수</span>가 적혀 있다"
+                </p>
+                <p class="instruction-subtext">
+                    이 명제가 참인지 확인하기 위해 꼭 뒤집어봐야 하는 카드를 모두 선택하세요.
+                </p>
+            </div>
+
+            <div class="settings-section">
+                <label for="card-count" class="settings-label">카드 개수:</label>
+                <select id="card-count" class="settings-select">
+                    <option value="4">4장</option>
+                    <option value="5">5장</option>
+                    <option value="6">6장</option>
+                    <option value="7">7장</option>
+                    <option value="8">8장</option>
+                </select>
+                <button id="new-game-btn" class="btn btn-new-game">새 게임 시작</button>
+            </div>
+
+            <div id="cards-container" class="cards-container"></div>
+
+            <div class="action-section">
+                <button id="check-btn" class="btn btn-primary" disabled>정답 확인</button>
+                <p id="selected-count" class="selected-count">선택된 카드: 0장</p>
+            </div>
+
+            <div id="result-section" class="result-section" style="display: none;">
+                <div id="result-box" class="result-box">
+                    <div class="result-header">
+                        <span id="result-icon"></span>
+                        <h2 id="result-title"></h2>
+                    </div>
+                    
+                    <div class="explanation-box">
+                        <h3 class="explanation-title">해설:</h3>
+                        <div id="explanation-content" class="explanation-content"></div>
+                        <div class="key-point">
+                            <p>
+                                <strong>핵심:</strong> 홀수 카드도 확인해야 합니다! 명제의 대우는 "홀수→모음"이므로, 
+                                홀수 카드 뒷면이 자음이면 명제가 거짓이 됩니다. 
+                                반대로 짝수 카드는 확인할 필요가 없습니다 (짝수→자음은 명제가 아님). 🧠
+                            </p>
+                        </div>
+                    </div>
+
+                    <button id="reset-btn" class="btn btn-secondary">
+                        🔄 다시 도전하기
+                    </button>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <h3 class="info-title">💡 Wason 선택 과제란?</h3>
+                <p class="info-text">
+                    1966년 심리학자 Peter Wason이 개발한 논리 퍼즐로, 조건문의 진위를 확인하는 능력을 테스트합니다. 
+                    대부분의 사람들이 "역방향" 확인(홀수 카드 확인)을 놓치는 경향이 있어, 
+                    인간의 논리적 추론 과정을 연구하는 데 활용됩니다.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
